@@ -35,24 +35,21 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<typeof ALL_PRODUCTS>([]);
   const [loggedInUser, setLoggedInUser] = useState<UserData | null>(null);
-  
-  // استدعاء الـ Wishlist عادي زي ما هو
+
   const { count: wishlistCount, hydrate: hydrateWishlist } = useWishlistStore();
-  
-  // استدعاء الـ Cart بالطريقة الجديدة عشان تتوافق مع الـ Store بتاعنا
+
   const cartItems = useCartStore((state) => state.items);
   const hydrateCart = useCartStore((state) => state.hydrateCart);
   const cartCount = cartItems.reduce((total, item) => total + (item.quantity || 1), 0);
-  
-  // عشان نتحكم في فتح الـ CartDrawer
+
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const searchRef = useRef<HTMLDivElement>(null);
 
+  // ✅ [] عشان يشتغل مرة واحدة بس
   useEffect(() => {
     hydrateWishlist();
-    
-    // جلب الكارت من الـ localStorage وتمريره للـ hydrateCart
+
     const savedCart = localStorage.getItem("lumiere_cart");
     if (savedCart) {
       try {
@@ -70,7 +67,7 @@ export default function Header() {
         if (parsed.loggedIn) setLoggedInUser(parsed);
       } catch (e) {}
     }
-  }, [hydrateWishlist, hydrateCart]);
+  }, []); // ✅ الفرق هنا
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -121,7 +118,6 @@ export default function Header() {
 
   return (
     <>
-      {/* تمرير الـ Props للـ CartDrawer عشان يفتح ويقفل */}
       <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
 
       <div className="bg-gray-900 text-white py-1.5 px-4 text-center text-[10px] tracking-[0.3em] uppercase font-medium">
@@ -153,7 +149,6 @@ export default function Header() {
 
             <div className="flex items-center space-x-5">
 
-              {/* زرار اللغة */}
               <button
                 onClick={() => setLanguage(language === "en" ? "ar" : "en")}
                 className="text-[10px] font-bold tracking-widest border border-gray-200 px-2.5 py-1 text-gray-500 hover:border-gray-900 hover:text-gray-900 transition-colors"
@@ -170,8 +165,7 @@ export default function Header() {
                 {wishlistCount > 0 && <span className="absolute -top-1.5 -right-1.5 bg-gray-900 text-white text-[8px] font-bold rounded-full h-3.5 w-3.5 flex items-center justify-center">{wishlistCount}</span>}
               </Link>
 
-              {/* تعديل زرار الكارت عشان يفتح الـ Drawer */}
-              <button onClick={() => setIsCartOpen(true)} className="text-gray-400 hover:text-gray-900 transition-colors relative">
+              <button data-cart-icon onClick={() => setIsCartOpen(true)} className="text-gray-400 hover:text-gray-900 transition-colors relative">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
                 {cartCount > 0 && <span className="absolute -top-1.5 -right-1.5 bg-gray-900 text-white text-[8px] font-bold rounded-full h-3.5 w-3.5 flex items-center justify-center">{cartCount}</span>}
               </button>

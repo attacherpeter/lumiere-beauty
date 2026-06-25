@@ -6,7 +6,7 @@ import { useWishlistStore } from "@/app/store/wishlistStore";
 import { useCartStore } from "@/app/store/cartStore";
 
 export default function WishlistPage() {
-  const wishlist = useWishlistStore((state) => state.wishlist) || []; // حماية من الـ undefined
+  const wishlist = useWishlistStore((state) => state.items);
   const removeItem = useWishlistStore((state) => state.removeItem);
   const hydrateWishlist = useWishlistStore((state) => state.hydrate);
   

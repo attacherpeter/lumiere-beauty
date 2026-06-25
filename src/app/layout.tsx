@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import { Cairo } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import WhatsAppButton from "./components/WhatsAppButton";
 import CookieConsent from "./components/CookieConsent";
-import { LanguageProvider } from "./components/LanguageContext";
 import LanguageModal from "./components/LanguageModal";
+import { LanguageProvider } from "./components/LanguageContext";
+
+const cairo = Cairo({
+  subsets: ["arabic"],
+  weight: ["200", "300", "400", "500", "600", "700", "800", "1000"],
+  variable: "--font-cairo",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "LUMIERE - Beauty & Elegance",
@@ -13,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" dir="ltr" className={cairo.variable}>
       <body>
         <LanguageProvider>
           <LanguageModal />

@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useLanguage } from "../components/LanguageContext";
 
 export default function LoginPage() {
+  const { language, t } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -58,8 +60,8 @@ export default function LoginPage() {
             <span className="text-nude-300 text-sm">✦</span>
             <span className="font-serif text-2xl font-light text-gray-900 tracking-widest">LUMIÈRE</span>
           </Link>
-          <p className="text-[10px] tracking-[0.3em] uppercase text-nude-300 font-medium mb-2">Welcome Back</p>
-          <h1 className="font-serif text-3xl font-light text-gray-900">Sign In</h1>
+            <p className="text-[10px] tracking-[0.3em] uppercase text-nude-300 font-medium mb-2">{t("Welcome Back", "مرحباً بعودتك")}</p>
+          <h1 className="font-serif text-3xl font-light text-gray-900">{t("Sign In", "تسجيل الدخول")}</h1>
         </div>
 
         <div className="bg-white p-10 border border-nude-100">
@@ -77,8 +79,8 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} noValidate className="space-y-7">
             <div className="relative">
-              <label className={`block text-[10px] font-medium uppercase tracking-widest mb-2 transition-colors duration-200 ${focused === "email" ? "text-gray-700" : "text-nude-300"}`}>
-                Email Address
+                <label className={`block text-[10px] font-medium uppercase tracking-widest mb-2 transition-colors duration-200 ${focused === "email" ? "text-gray-700" : "text-nude-300"}`}>
+                {t("Email Address", "البريد الإلكتروني")}
               </label>
               <input
                 type="email"
